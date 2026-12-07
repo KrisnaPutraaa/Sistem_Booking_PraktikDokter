@@ -6,14 +6,11 @@ import { getPracticeInfo } from "@/lib/patient/data";
 import { formatWhatsappDisplay } from "@/lib/whatsapp";
 
 /*
- * DRAF SEMENTARA (Fase 6, 4 November 2026).
- * Naskah final menunggu tinjauan dokter dan pihak yang memahami aturan
- * perlindungan data pribadi (UU No. 27 Tahun 2022 tentang PDP). Naskah ini
- * sengaja TIDAK mengklaim patuh pada aturan mana pun. Lihat
- * docs/catatan-fase-2.md bagian "Dari Fase 6" untuk hal yang perlu ditinjau.
- * Ubah DRAFT_UPDATED dan hapus kotak "Draf" setelah naskah disetujui.
+ * Naskah disetujui pemilik pada 7 Desember 2026 (kotak "Draf" dihapus).
+ * Naskah ini sengaja TIDAK mengklaim patuh pada aturan mana pun.
+ * Bila isi diubah, perbarui POLICY_UPDATED.
  */
-const DRAFT_UPDATED = "4 November 2026";
+const POLICY_UPDATED = "7 Desember 2026";
 
 export const metadata: Metadata = {
   title: "Kebijakan Privasi · Praktik THT",
@@ -30,13 +27,8 @@ export default function KebijakanPrivasiPage() {
 
       <header className="mt-4">
         <h1 className="text-[32px] leading-tight font-medium tracking-tight">Kebijakan Privasi</h1>
-        <p className="mt-2 text-sm text-muted">Diperbarui {DRAFT_UPDATED}</p>
+        <p className="mt-2 text-sm text-muted">Diperbarui {POLICY_UPDATED}</p>
       </header>
-
-      <p role="note" className="mt-5 rounded-box bg-tint px-4 py-3 text-sm">
-        <strong>Draf.</strong> Naskah ini masih ditinjau dokter dan pihak yang memahami aturan perlindungan data
-        pribadi, sehingga isinya bisa berubah.
-      </p>
 
       <Suspense fallback={<div className="mt-8 h-40 animate-pulse rounded-box bg-line" />}>
         <PolicyBody />
@@ -92,13 +84,13 @@ async function PolicyBody() {
 
       <Section title="Siapa yang bisa melihat">
         <p>
-          Perawat, dokter, dan pengelola teknis praktik. Masing-masing memakai akun sendiri, dan perubahan data
-          tercatat. Halaman nomor antrean Anda tidak menampilkan nama pasien lain.
+          Perawat, dokter, dan pengelola teknis praktik. Dokter dan pengelola memakai akun masing-masing, sedangkan
+          perawat memakai satu akun bersama. Perubahan data tercatat. Halaman nomor antrean Anda tidak menampilkan nama pasien lain.
         </p>
         <p className="mt-3">Layanan pihak lain yang dipakai untuk menjalankan website ini:</p>
         <ul className="mt-2 list-disc space-y-2 pl-5">
           <li>Supabase: database, dengan server di Singapura.</li>
-          <li>Vercel: tempat website berjalan.</li>
+          <li>Vercel: tempat website berjalan, dengan server di Singapura.</li>
           <li>Cloudflare Turnstile: verifikasi keamanan pada formulir.</li>
           <li>WhatsApp: bila staf mengirim pesan kepada Anda.</li>
         </ul>
@@ -112,6 +104,8 @@ async function PolicyBody() {
         </p>
         <p className="mt-3">
           Cadangan otomatis database ikut terhapus dengan sendirinya dalam beberapa hari setelah data Anda dihapus.
+          Pengelola juga menyimpan salinan cadangan database di perangkat yang terenkripsi. Salinan ini terhapus dengan
+          sendirinya dalam sekitar 2 minggu.
         </p>
       </Section>
 
@@ -140,8 +134,8 @@ async function PolicyBody() {
 
       <Section title="Keamanan">
         <p>
-          Koneksi ke website ini terenkripsi (HTTPS). Akses staf dibatasi sesuai peran, akun dokter dan pengelola
-          memakai verifikasi dua langkah, dan perubahan data tercatat.
+          Koneksi ke website ini terenkripsi (HTTPS). Akses staf dibatasi sesuai peran dengan kata sandi, dan
+          perubahan data tercatat.
         </p>
       </Section>
 
